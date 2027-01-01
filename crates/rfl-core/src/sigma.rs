@@ -88,14 +88,14 @@ fn solve_theta_for_arc_length(target: f64, a: f64, theta_lo: f64) -> f64 {
     let mut hi = theta_lo + 2.0 * std::f64::consts::PI;
     // 60 halvings drive the bracket below 2π/2^60 ≈ 5e-18, far under round6 (1e-6).
     for _ in 0..60 {
-        let mid = 0.5 * (lo + hi);
+        let mid = f64::midpoint(lo, hi);
         if spiral_arc_length(mid, a) < target {
             lo = mid;
         } else {
             hi = mid;
         }
     }
-    0.5 * (lo + hi)
+    f64::midpoint(lo, hi)
 }
 
 /// Generate the spiral sweep set Σ for a planar surface (`spec/02` Appendix A,
