@@ -10,6 +10,11 @@ ignore = [
     # advisory notes "no safe upgrade is available" and it is an unmaintained
     # warning, not a vulnerability. Revisit when nalgebra drops the dependency.
     "RUSTSEC-2024-0436",
+    # `unsafe-libyaml` is unmaintained (transitive via serde_yaml); the advisory
+    # lists no safe upgrade and it is an unmaintained warning, not a
+    # vulnerability. Revisit when serde_yaml is replaced: its `Value` type is part
+    # of the Skill ISA structs, so that is a separate change.
+    "RUSTSEC-2024-0449",
 ]
 
 [licenses]
