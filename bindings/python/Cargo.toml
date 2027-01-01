@@ -20,5 +20,5 @@ crate-type = ["cdylib"]
 # abi3-py39: one extension that imports on any CPython >= 3.9 (covers ROS 2
 # Humble=3.10 / Jazzy=3.12). extension-module is added by maturin at build time
 # (see pyproject [tool.maturin].features) so it is not a default feature here.
-pyo3 = { version = "0.28", features = ["abi3-py39"] }
+pyo3 = { version = "0.29", features = ["abi3-py39"] }
 rfl-core = { path = "../../crates/rfl-core" }
